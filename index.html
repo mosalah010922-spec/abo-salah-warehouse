@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>ABO SALAH Warehouse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{padding:28px 20px;background:#172438;border-bottom:1px solid #26374d}
+header h1{margin:0;color:#35d6a0;font-size:25px}
+header p{color:#aab8ca;margin-bottom:0}
+main{padding:20px;max-width:650px;margin:auto}
+.card{background:#1b2a40;border:1px solid #30425b;border-radius:17px;padding:20px;margin-bottom:16px}
+.card h2{margin-top:0;color:#35d6a0;font-size:19px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#35d6a0;color:#10251e;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #40536d;background:#101827;color:white;margin-top:10px;font-size:16px}
+.result{color:#aab8ca;margin-top:12px}
+footer{text-align:center;padding:25px;color:#8495aa}
+</style>
+</head>
+<body>
+<header>
+<h1>ABO SALAH 😈</h1>
+<p>إدارة مخزن الأدوية</p>
+</header>
+<main>
+<div class="card">
+<h2>💊 مواعيد رجوع الشركات</h2>
+<p>متابعة مواعيد رجوع شركات الأدوية.</p>
+<button onclick="alert('سيتم تجهيز جدول الشركات')">فتح مواعيد الشركات</button>
+</div>
+
+<div class="card">
+<h2>📦 جرد المخزن</h2>
+<p>إدارة ومتابعة جرد الأصناف.</p>
+<button onclick="alert('سيتم تجهيز قسم الجرد')">فتح الجرد</button>
+</div>
+
+<div class="card">
+<h2>🔄 المرتجعات</h2>
+<p>متابعة مرتجعات ابن سينا وفارما أوفرسيز.</p>
+<button onclick="alert('سيتم تجهيز قسم المرتجعات')">فتح المرتجعات</button>
+</div>
+
+<div class="card">
+<h2>📅 تاريخ اليوم</h2>
+<p id="today"></p>
+</div>
+</main>
+<footer>ABO SALAH Warehouse © 2026</footer>
+<script>
+document.getElementById('today').textContent =
+new Date().toLocaleDateString('ar-EG',{dateStyle:'full'});
+</script>
+</body>
+</html>
