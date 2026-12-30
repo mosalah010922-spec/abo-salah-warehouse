@@ -1,429 +1,654 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>ABO SALAH 😈</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>ABO SALAH 😈</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      background: #080808;
-      color: #f5f5f5;
-      min-height: 100vh;
-    }
-
-    header {
-      text-align: center;
-      padding: 35px 15px 25px;
-      border-bottom: 1px solid #29220e;
-    }
-
-    .logo {
-      color: #d6ad45;
-      font-size: 30px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .subtitle {
-      color: #888;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-
-    main {
-      max-width: 650px;
-      margin: 30px auto;
-      padding: 0 16px;
-    }
-
-    .welcome {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .welcome h2 {
-      color: #e0bd62;
-      margin-bottom: 8px;
-    }
-
-    .welcome p {
-      color: #888;
-      font-size: 14px;
-    }
-
-    .menu {
-      display: grid;
-      gap: 15px;
-    }
-
-    .menu-card {
-      background: #151515;
-      border: 1px solid #403419;
-      border-radius: 14px;
-      padding: 22px 18px;
-      cursor: pointer;
-      text-align: right;
-      color: white;
-      width: 100%;
-      transition: 0.2s;
-    }
-
-    .menu-card:active {
-      background: #242016;
-      transform: scale(0.99);
-    }
-
-    .menu-card h3 {
-      color: #d6ad45;
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .menu-card p {
-      color: #999;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .icon {
-      font-size: 25px;
-      margin-left: 8px;
-    }
-
-    .page {
-      display: none;
-      background: #131313;
-      border: 1px solid #403419;
-      border-radius: 14px;
-      padding: 22px 18px;
-      margin-top: 20px;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .page h2 {
-      color: #d6ad45;
-      margin-bottom: 18px;
-      font-size: 21px;
-    }
-
-    .back {
-      background: transparent;
-      color: #d6ad45;
-      border: 1px solid #80652b;
-      border-radius: 8px;
-      padding: 9px 16px;
-      margin-bottom: 20px;
-      cursor: pointer;
-    }
-
-    .notice {
-      background: #1d1a12;
-      border: 1px solid #57451e;
-      border-radius: 10px;
-      padding: 17px;
-      color: #c5b98f;
-      line-height: 1.9;
-      font-size: 14px;
-    }
-
-    .empty {
-      text-align: center;
-      color: #888;
-      padding: 25px 10px;
-      line-height: 2;
-      font-size: 14px;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 15px;
-      font-size: 13px;
-    }
-
-    .data-table th,
-    .data-table td {
-      border: 1px solid #403419;
-      padding: 12px 9px;
-      text-align: right;
-      overflow-wrap: anywhere;
-    }
-
-    .data-table th {
-      color: #d6ad45;
-      background: #201b10;
-    }
-
-    .data-table td {
-      color: #ddd;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    .status {
-      color: #d6ad45;
-      text-align: center;
-      padding: 18px 5px;
-      line-height: 1.8;
-      font-size: 14px;
-    }
-
-    footer {
-      text-align: center;
-      color: #555;
-      font-size: 12px;
-      padding: 25px 10px;
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#080808;color:#f5f5f5;min-height:100vh}
+header{text-align:center;padding:30px 15px;border-bottom:1px solid #403419}
+.logo{color:#d6ad45;font-size:30px;font-weight:bold}
+.subtitle{color:#888;margin-top:9px;font-size:13px}
+main{max-width:700px;margin:25px auto;padding:0 15px}
+.welcome{text-align:center;margin-bottom:25px}
+.welcome h2{color:#e0bd62;margin-bottom:8px}
+.welcome p{color:#888;font-size:14px}
+.menu{display:grid;gap:13px}
+.menu-card{background:#151515;border:1px solid #403419;border-radius:14px;padding:20px;text-align:right;color:white;width:100%;cursor:pointer}
+.menu-card h3{color:#d6ad45;margin-bottom:8px}
+.menu-card p{color:#999;font-size:13px;line-height:1.7}
+.icon{font-size:24px;margin-left:8px}
+.page{display:none;background:#131313;border:1px solid #403419;border-radius:14px;padding:20px;margin-top:15px}
+.page.active{display:block}
+h2{color:#d6ad45;margin-bottom:18px;font-size:21px}
+h3{color:#d6ad45;margin:15px 0}
+.back,.btn{background:#201b10;color:#d6ad45;border:1px solid #80652b;border-radius:8px;padding:11px 15px;margin:5px 0;cursor:pointer}
+.btn.danger{color:#ff7777;border-color:#873b3b}
+.btn.primary{background:#80652b;color:white}
+input{width:100%;padding:13px;margin:7px 0;background:#080808;color:white;border:1px solid #57451e;border-radius:8px;outline:none}
+label{display:block;color:#c5b98f;margin-top:12px;font-size:13px}
+.notice{background:#1d1a12;border:1px solid #57451e;border-radius:10px;padding:15px;color:#c5b98f;line-height:1.9;font-size:14px;margin:12px 0}
+.status{text-align:center;color:#d6ad45;padding:15px;line-height:1.8}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:450px}
+th,td{border:1px solid #403419;padding:11px;text-align:right}
+th{color:#d6ad45;background:#201b10}
+td{color:#ddd}
+.actions{white-space:nowrap}
+.hidden{display:none!important}
+footer{text-align:center;color:#555;font-size:12px;padding:25px}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">ABO SALAH 😈</div>
-    <div class="subtitle">نظام إدارة مخزن الأدوية</div>
-  </header>
+<header>
+  <div class="logo">ABO SALAH 😈</div>
+  <div class="subtitle">نظام إدارة مخزن الأدوية</div>
+</header>
 
-  <main>
+<main>
 
-    <section id="home">
-      <div class="welcome">
-        <h2>أهلاً بيك</h2>
-        <p>اختار القسم اللي عايز تدخله</p>
-      </div>
+<section id="home">
+  <div class="welcome">
+    <h2>أهلاً بيك</h2>
+    <p>اختار القسم اللي عايز تدخله</p>
+  </div>
 
-      <div class="menu">
+  <div class="menu">
+    <button class="menu-card" onclick="openPage('companies')">
+      <h3>🏢 Company Returns</h3>
+      <p>عرض أسماء شركات الأدوية ومواعيد الرجوع.</p>
+    </button>
 
-        <button class="menu-card" onclick="openPage('companies')">
-          <h3><span class="icon">🏢</span> Company Returns</h3>
-          <p>عرض أسماء شركات الأدوية ومواعيد الرجوع.</p>
-        </button>
+    <button class="menu-card" onclick="openPage('inventory')">
+      <h3>📦 Private Inventory</h3>
+      <p>المخزن الخاص وإدارة الأصناف والكميات والأسعار.</p>
+    </button>
 
-        <button class="menu-card" onclick="openPage('inventory')">
-          <h3><span class="icon">📦</span> Private Inventory</h3>
-          <p>المخزن الخاص وإدارة الأصناف والكميات والأسعار.</p>
-        </button>
+    <button class="menu-card" onclick="openPage('developer')">
+      <h3>⚙️ Developer Section</h3>
+      <p>إدارة التطبيق والتحكم الكامل.</p>
+    </button>
+  </div>
+</section>
 
-        <button class="menu-card" onclick="openPage('developer')">
-          <h3><span class="icon">⚙️</span> Developer Section</h3>
-          <p>إعدادات التطبيق والتحكم الكامل في النظام.</p>
-        </button>
+<section id="companies" class="page">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <h2>🏢 Company Returns</h2>
+  <div id="companiesStatus" class="status">جاري تحميل الشركات...</div>
+  <div id="companiesData"></div>
+</section>
 
-      </div>
-    </section>
+<section id="developer" class="page">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <h2>⚙️ Developer Section</h2>
 
-    <section id="companies" class="page">
-      <button class="back" onclick="goHome()">← الرئيسية</button>
+  <div id="loginBox">
+    <div class="notice">🔐 تسجيل دخول المطوّر</div>
 
-      <h2>🏢 Company Returns</h2>
+    <label>البريد الإلكتروني</label>
+    <input id="devEmail" type="email" placeholder="البريد الإلكتروني">
 
-      <div id="companiesStatus" class="status">
-        جاري تحميل بيانات الشركات...
-      </div>
+    <label>كلمة المرور</label>
+    <input id="devPassword" type="password" placeholder="كلمة المرور">
 
-      <div id="companiesData"></div>
-    </section>
+    <button class="btn primary" onclick="developerLogin()">تسجيل الدخول</button>
+    <div id="loginStatus" class="status"></div>
+  </div>
 
-    <section id="inventory" class="page">
-      <button class="back" onclick="goHome()">← الرئيسية</button>
+  <div id="developerPanel" class="hidden">
+    <div class="notice">✅ تم تسجيل دخول المطوّر بنجاح.</div>
 
-      <h2>📦 Private Inventory</h2>
+    <h3>إدارة الشركات</h3>
 
-      <div class="notice">
-        🔒 هذا القسم خاص ومحمي.
+    <label>اسم الشركة</label>
+    <input id="companyName" placeholder="اسم الشركة">
 
-        <br><br>
+    <label>تاريخ الرجوع</label>
+    <input id="companyDate" type="date">
 
-        بيانات المخزن والأصناف غير متاحة للعامة.
+    <button class="btn primary" onclick="saveCompany()">حفظ الشركة</button>
+    <button class="btn" onclick="cancelCompanyEdit()">إلغاء التعديل</button>
 
-        <br><br>
+    <div id="companyAdminStatus" class="status"></div>
+    <div id="companyAdminData"></div>
 
-        سيتم تفعيل تسجيل الدخول الآمن وصلاحيات الوصول قبل عرض البيانات.
-      </div>
-    </section>
+    <hr style="border-color:#403419;margin:25px 0">
 
-    <section id="developer" class="page">
-      <button class="back" onclick="goHome()">← الرئيسية</button>
+    <h3>إدارة المخزون</h3>
 
-      <h2>⚙️ Developer Section</h2>
+    <button class="btn primary" onclick="openPage('inventory')">
+      فتح إدارة المخزون
+    </button>
 
-      <div class="notice">
-        🔐 لوحة المطور.
+    <button class="btn danger" onclick="logoutDeveloper()">تسجيل الخروج</button>
+  </div>
+</section>
 
-        <br><br>
+<section id="inventory" class="page">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <h2>📦 Private Inventory</h2>
 
-        سيتم تفعيل تسجيل الدخول المستقل والآمن.
+  <div id="inventoryLoginNotice" class="notice">
+    🔒 المخزون خاص بحساب المطوّر فقط.
+    <br>يجب تسجيل الدخول من Developer Section أولاً.
+  </div>
 
-        <br><br>
+  <div id="inventoryPanel" class="hidden">
+    <h3 id="itemFormTitle">إضافة صنف جديد</h3>
 
-        من هنا ستتم إدارة الشركات ومواعيد الرجوع والأصناف والإعدادات.
-      </div>
-    </section>
+    <label>اسم الصنف</label>
+    <input id="itemName" placeholder="اسم الصنف">
 
-  </main>
+    <label>الكمية</label>
+    <input id="itemQuantity" type="number" min="0" placeholder="الكمية">
 
-  <footer>
-    ABO SALAH 😈 — All Rights Reserved
-  </footer>
+    <label>السعر</label>
+    <input id="itemPrice" type="number" min="0" step="0.01" placeholder="السعر">
 
-  <!-- Supabase Library -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <label>تاريخ الصنف</label>
+    <input id="itemDate" type="date">
 
-  <script>
+    <label>كود الصنف</label>
+    <input id="itemCode" placeholder="كود الصنف">
 
-    // Supabase Connection
+    <button class="btn primary" onclick="saveItem()">حفظ الصنف</button>
+    <button class="btn" onclick="cancelItemEdit()">إلغاء التعديل</button>
 
-    const SUPABASE_URL =
-      "https://idwxgrrxasnzienqkdcd.supabase.co";
+    <div id="inventoryStatus" class="status"></div>
+    <div id="inventoryData"></div>
+  </div>
+</section>
 
-    const SUPABASE_KEY =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlkd3hncnJ4YXNuemllbnFrZGNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MDc2NjgsImV4cCI6MjExNDE4MzY2OH0.fvGwd_4cQtGGnlSfhdMprNwbJXNRFPUDNnYYHOE0cTc";
+</main>
 
-    const db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+<footer>ABO SALAH 😈 — All Rights Reserved</footer>
 
-    // Page Navigation
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    function openPage(pageId) {
+<script>
 
-      document.getElementById("home").style.display = "none";
+// بيانات الاتصال
+const SUPABASE_URL = "https://idwxgrrxasnzienqkdcd.supabase.co";
 
-      document.querySelectorAll(".page").forEach(function(page) {
-        page.classList.remove("active");
-      });
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInR5cCI6IkFub24iLCJpYXQiOjE3OTg2MDc2NjgsImV4cCI6MjExNDE4MzY2OH0.fvGwd_4cQtGGnlSfhdMprNwbJXNRFPUDNnYYHOE0cTc";
 
-      document.getElementById(pageId).classList.add("active");
+// UID حساب المطوّر
+const DEVELOPER_UID = "3f252775-a937-47ad-903f-3e7d3c53a91f";
 
-      window.scrollTo(0, 0);
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-      if (pageId === "companies") {
-        loadCompanies();
-      }
-    }
+let currentUser = null;
+let editingCompanyId = null;
+let editingItemId = null;
 
-    function goHome() {
+// التنقل بين الصفحات
+function openPage(id) {
+  document.getElementById("home").style.display = "none";
 
-      document.querySelectorAll(".page").forEach(function(page) {
-        page.classList.remove("active");
-      });
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
 
-      document.getElementById("home").style.display = "block";
+  document.getElementById(id).classList.add("active");
 
-      window.scrollTo(0, 0);
-    }
+  window.scrollTo(0,0);
 
-    // Load Company Returns From Supabase
+  if(id === "companies") loadCompanies();
 
-    async function loadCompanies() {
+  if(id === "inventory") {
+    checkDeveloper();
+    loadInventory();
+  }
 
-      const status = document.getElementById("companiesStatus");
-      const container = document.getElementById("companiesData");
+  if(id === "developer") checkDeveloper();
+}
 
-      status.textContent = "جاري تحميل بيانات الشركات...";
-      container.innerHTML = "";
+function goHome() {
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
 
-      try {
+  document.getElementById("home").style.display = "block";
+  window.scrollTo(0,0);
+}
 
-        const { data, error } = await db
-          .from("company_returns")
-          .select("*");
+// التحقق من المطوّر
+async function checkDeveloper() {
+  const {data} = await db.auth.getSession();
+  const user = data.session?.user;
 
-        if (error) {
-          throw error;
-        }
+  currentUser = user && user.id === DEVELOPER_UID ? user : null;
 
-        if (!data || data.length === 0) {
+  document.getElementById("loginBox").classList.toggle("hidden",!!currentUser);
+  document.getElementById("developerPanel").classList.toggle("hidden",!currentUser);
 
-          status.textContent =
-            "لا توجد شركات مضافة حتى الآن.";
+  document.getElementById("inventoryLoginNotice").classList.toggle("hidden",!!currentUser);
+  document.getElementById("inventoryPanel").classList.toggle("hidden",!currentUser);
+}
 
-          return;
-        }
+// تسجيل دخول المطوّر
+async function developerLogin() {
+  const email = document.getElementById("devEmail").value.trim();
+  const password = document.getElementById("devPassword").value;
 
-        status.textContent =
-          "عدد السجلات: " + data.length;
+  const status = document.getElementById("loginStatus");
 
-        const table = document.createElement("table");
-        table.className = "data-table";
+  if(!email || !password) {
+    status.textContent = "اكتب البريد الإلكتروني وكلمة المرور.";
+    return;
+  }
 
-        const wrapper = document.createElement("div");
-        wrapper.className = "table-wrap";
+  status.textContent = "جاري تسجيل الدخول...";
 
-        const thead = document.createElement("thead");
-        const headerRow = document.createElement("tr");
+  const {data,error} = await db.auth.signInWithPassword({
+    email,
+    password
+  });
 
-        const columns = Object.keys(data[0]);
+  if(error) {
+    status.textContent = "تعذر تسجيل الدخول: " + error.message;
+    return;
+  }
 
-        columns.forEach(function(column) {
+  if(data.user.id !== DEVELOPER_UID) {
+    await db.auth.signOut();
+    status.textContent = "هذا الحساب ليس حساب المطوّر المعتمد.";
+    return;
+  }
 
-          const th = document.createElement("th");
-          th.textContent = column;
+  currentUser = data.user;
+  status.textContent = "تم تسجيل الدخول بنجاح.";
 
-          headerRow.appendChild(th);
+  await checkDeveloper();
+  await loadCompanyAdmin();
+}
 
-        });
+// تسجيل الخروج
+async function logoutDeveloper() {
+  await db.auth.signOut();
+  currentUser = null;
+  await checkDeveloper();
+  goHome();
+}
 
-        thead.appendChild(headerRow);
-        table.appendChild(thead);
+// عرض الشركات للجميع
+async function loadCompanies() {
+  const status = document.getElementById("companiesStatus");
+  const container = document.getElementById("companiesData");
 
-        const tbody = document.createElement("tbody");
+  status.textContent = "جاري تحميل الشركات...";
+  container.innerHTML = "";
 
-        data.forEach(function(record) {
+  const {data,error} = await db
+    .from("company_returns")
+    .select("id,company_name,return_date")
+    .order("return_date");
 
-          const row = document.createElement("tr");
+  if(error) {
+    status.textContent = "حدث خطأ في تحميل الشركات.";
+    console.error(error);
+    return;
+  }
 
-          columns.forEach(function(column) {
+  if(!data || data.length === 0) {
+    status.textContent = "لا توجد شركات مضافة حتى الآن.";
+    return;
+  }
 
-            const td = document.createElement("td");
+  status.textContent = "عدد الشركات: " + data.length;
 
-            const value = record[column];
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead><tr>
+      <th>الشركة</th>
+      <th>تاريخ الرجوع</th>
+    </tr></thead>`;
 
-            td.textContent =
-              value === null || value === undefined
-                ? "-"
-                : String(value);
+  const tbody = document.createElement("tbody");
 
-            row.appendChild(td);
+  data.forEach(company => {
+    const row = document.createElement("tr");
 
-          });
+    const name = document.createElement("td");
+    name.textContent = company.company_name || "-";
 
-          tbody.appendChild(row);
+    const date = document.createElement("td");
+    date.textContent = company.return_date || "-";
 
-        });
+    row.append(name,date);
+    tbody.appendChild(row);
+  });
 
-        table.appendChild(tbody);
+  table.appendChild(tbody);
 
-        wrapper.appendChild(table);
-        container.appendChild(wrapper);
+  const wrapper = document.createElement("div");
+  wrapper.className = "table-wrap";
+  wrapper.appendChild(table);
 
-      } catch (error) {
+  container.appendChild(wrapper);
+}
 
-        console.error("Supabase Error:", error);
+// إدارة الشركات
+async function loadCompanyAdmin() {
+  if(!currentUser) return;
 
-        status.textContent =
-          "حدث خطأ أثناء تحميل الشركات. تأكد من اسم الجدول وسياسات RLS وإعدادات الاتصال.";
+  const box = document.getElementById("companyAdminData");
+  const status = document.getElementById("companyAdminStatus");
 
-      }
-    }
+  status.textContent = "جاري تحميل الشركات...";
+  box.innerHTML = "";
 
-  </script>
+  const {data,error} = await db
+    .from("company_returns")
+    .select("*")
+    .order("return_date");
 
+  if(error) {
+    status.textContent = "تعذر تحميل الشركات.";
+    return;
+  }
+
+  if(!data.length) {
+    status.textContent = "لا توجد شركات.";
+    return;
+  }
+
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead><tr>
+      <th>الشركة</th>
+      <th>التاريخ</th>
+      <th>الإدارة</th>
+    </tr></thead>`;
+
+  const tbody = document.createElement("tbody");
+
+  data.forEach(c => {
+    const row = document.createElement("tr");
+
+    const name = document.createElement("td");
+    name.textContent = c.company_name || "-";
+
+    const date = document.createElement("td");
+    date.textContent = c.return_date || "-";
+
+    const actions = document.createElement("td");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "btn";
+    edit.textContent = "تعديل";
+    edit.onclick = () => editCompany(c);
+
+    const del = document.createElement("button");
+    del.className = "btn danger";
+    del.textContent = "حذف";
+    del.onclick = () => deleteCompany(c.id);
+
+    actions.append(edit,del);
+    row.append(name,date,actions);
+    tbody.appendChild(row);
+  });
+
+  table.appendChild(tbody);
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "table-wrap";
+  wrapper.appendChild(table);
+
+  box.appendChild(wrapper);
+  status.textContent = "عدد الشركات: " + data.length;
+}
+
+function editCompany(c) {
+  editingCompanyId = c.id;
+  document.getElementById("companyName").value = c.company_name || "";
+  document.getElementById("companyDate").value = c.return_date || "";
+  document.getElementById("companyName").scrollIntoView({behavior:"smooth"});
+}
+
+function cancelCompanyEdit() {
+  editingCompanyId = null;
+  document.getElementById("companyName").value = "";
+  document.getElementById("companyDate").value = "";
+}
+
+async function saveCompany() {
+  if(!currentUser) return;
+
+  const name = document.getElementById("companyName").value.trim();
+  const date = document.getElementById("companyDate").value;
+  const status = document.getElementById("companyAdminStatus");
+
+  if(!name || !date) {
+    status.textContent = "اكتب اسم الشركة والتاريخ.";
+    return;
+  }
+
+  status.textContent = "جاري الحفظ...";
+
+  let result;
+
+  if(editingCompanyId) {
+    result = await db.from("company_returns")
+      .update({company_name:name,return_date:date})
+      .eq("id",editingCompanyId);
+  } else {
+    result = await db.from("company_returns")
+      .insert({company_name:name,return_date:date});
+  }
+
+  if(result.error) {
+    status.textContent = "فشل الحفظ: " + result.error.message;
+    return;
+  }
+
+  cancelCompanyEdit();
+  status.textContent = "تم الحفظ بنجاح.";
+  await loadCompanyAdmin();
+}
+
+async function deleteCompany(id) {
+  if(!currentUser || !confirm("هل تريد حذف هذه الشركة؟")) return;
+
+  const {error} = await db
+    .from("company_returns")
+    .delete()
+    .eq("id",id);
+
+  if(error) {
+    alert("تعذر الحذف: " + error.message);
+    return;
+  }
+
+  await loadCompanyAdmin();
+}
+
+// عرض وإدارة المخزون
+async function loadInventory() {
+  if(!currentUser) return;
+
+  const status = document.getElementById("inventoryStatus");
+  const box = document.getElementById("inventoryData");
+
+  status.textContent = "جاري تحميل المخزون...";
+  box.innerHTML = "";
+
+  const {data,error} = await db
+    .from("inventory")
+    .select('*')
+    .order("Created",{ascending:false});
+
+  if(error) {
+    status.textContent = "تعذر تحميل المخزون: " + error.message;
+    return;
+  }
+
+  if(!data.length) {
+    status.textContent = "المخزون فارغ. يمكنك إضافة أول صنف.";
+    return;
+  }
+
+  status.textContent = "عدد الأصناف: " + data.length;
+
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead><tr>
+      <th>اسم الصنف</th>
+      <th>الكمية</th>
+      <th>السعر</th>
+      <th>التاريخ</th>
+      <th>الكود</th>
+      <th>الإدارة</th>
+    </tr></thead>`;
+
+  const tbody = document.createElement("tbody");
+
+  data.forEach(item => {
+    const row = document.createElement("tr");
+
+    [
+      item["Name"],
+      item["Quantity"],
+      item["Price"],
+      item["Item date"],
+      item["Item code"]
+    ].forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value ?? "-";
+      row.appendChild(td);
+    });
+
+    const actions = document.createElement("td");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "btn";
+    edit.textContent = "تعديل";
+    edit.onclick = () => editItem(item);
+
+    const del = document.createElement("button");
+    del.className = "btn danger";
+    del.textContent = "حذف";
+    del.onclick = () => deleteItem(item["Id"]);
+
+    actions.append(edit,del);
+    row.appendChild(actions);
+    tbody.appendChild(row);
+  });
+
+  table.appendChild(tbody);
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "table-wrap";
+  wrapper.appendChild(table);
+
+  box.appendChild(wrapper);
+}
+
+function editItem(item) {
+  editingItemId = item["Id"];
+
+  document.getElementById("itemName").value = item["Name"] || "";
+  document.getElementById("itemQuantity").value = item["Quantity"] ?? "";
+  document.getElementById("itemPrice").value = item["Price"] ?? "";
+  document.getElementById("itemDate").value = item["Item date"] || "";
+  document.getElementById("itemCode").value = item["Item code"] || "";
+
+  document.getElementById("itemFormTitle").textContent = "تعديل الصنف";
+  document.getElementById("itemName").scrollIntoView({behavior:"smooth"});
+}
+
+function cancelItemEdit() {
+  editingItemId = null;
+
+  ["itemName","itemQuantity","itemPrice","itemDate","itemCode"]
+    .forEach(id => document.getElementById(id).value = "");
+
+  document.getElementById("itemFormTitle").textContent = "إضافة صنف جديد";
+}
+
+async function saveItem() {
+  if(!currentUser) return;
+
+  const name = document.getElementById("itemName").value.trim();
+  const quantity = document.getElementById("itemQuantity").value;
+  const price = document.getElementById("itemPrice").value;
+  const date = document.getElementById("itemDate").value;
+  const code = document.getElementById("itemCode").value.trim();
+
+  const status = document.getElementById("inventoryStatus");
+
+  if(!name || quantity === "" || price === "" || !date || !code) {
+    status.textContent = "من فضلك أكمل جميع بيانات الصنف.";
+    return;
+  }
+
+  const record = {
+    "Name":name,
+    "Quantity":Number(quantity),
+    "Price":Number(price),
+    "Item date":date,
+    "Item code":code
+  };
+
+  status.textContent = "جاري الحفظ...";
+
+  let result;
+
+  if(editingItemId !== null) {
+    result = await db.from("inventory")
+      .update(record)
+      .eq("Id",editingItemId);
+  } else {
+    result = await db.from("inventory")
+      .insert(record);
+  }
+
+  if(result.error) {
+    status.textContent = "فشل الحفظ: " + result.error.message;
+    return;
+  }
+
+  cancelItemEdit();
+  status.textContent = "تم حفظ الصنف بنجاح.";
+  await loadInventory();
+}
+
+async function deleteItem(id) {
+  if(!currentUser || !confirm("هل تريد حذف هذا الصنف؟")) return;
+
+  const {error} = await db.from("inventory")
+    .delete()
+    .eq("Id",id);
+
+  if(error) {
+    alert("تعذر الحذف: " + error.message);
+    return;
+  }
+
+  await loadInventory();
+}
+
+// استعادة جلسة المطوّر
+db.auth.onAuthStateChange((event,session) => {
+  currentUser = session?.user?.id === DEVELOPER_UID
+    ? session.user
+    : null;
+
+  checkDeveloper();
+});
+
+checkDeveloper();
+
+</script>
 </body>
 </html>
