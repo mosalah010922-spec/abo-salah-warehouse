@@ -1,654 +1,335 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>ABO SALAH 😈</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#080808;color:#f5f5f5;min-height:100vh}
-header{text-align:center;padding:30px 15px;border-bottom:1px solid #403419}
-.logo{color:#d6ad45;font-size:30px;font-weight:bold}
-.subtitle{color:#888;margin-top:9px;font-size:13px}
-main{max-width:700px;margin:25px auto;padding:0 15px}
-.welcome{text-align:center;margin-bottom:25px}
-.welcome h2{color:#e0bd62;margin-bottom:8px}
-.welcome p{color:#888;font-size:14px}
-.menu{display:grid;gap:13px}
-.menu-card{background:#151515;border:1px solid #403419;border-radius:14px;padding:20px;text-align:right;color:white;width:100%;cursor:pointer}
-.menu-card h3{color:#d6ad45;margin-bottom:8px}
-.menu-card p{color:#999;font-size:13px;line-height:1.7}
-.icon{font-size:24px;margin-left:8px}
-.page{display:none;background:#131313;border:1px solid #403419;border-radius:14px;padding:20px;margin-top:15px}
-.page.active{display:block}
-h2{color:#d6ad45;margin-bottom:18px;font-size:21px}
-h3{color:#d6ad45;margin:15px 0}
-.back,.btn{background:#201b10;color:#d6ad45;border:1px solid #80652b;border-radius:8px;padding:11px 15px;margin:5px 0;cursor:pointer}
-.btn.danger{color:#ff7777;border-color:#873b3b}
-.btn.primary{background:#80652b;color:white}
-input{width:100%;padding:13px;margin:7px 0;background:#080808;color:white;border:1px solid #57451e;border-radius:8px;outline:none}
-label{display:block;color:#c5b98f;margin-top:12px;font-size:13px}
-.notice{background:#1d1a12;border:1px solid #57451e;border-radius:10px;padding:15px;color:#c5b98f;line-height:1.9;font-size:14px;margin:12px 0}
-.status{text-align:center;color:#d6ad45;padding:15px;line-height:1.8}
-.table-wrap{overflow-x:auto;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:450px}
-th,td{border:1px solid #403419;padding:11px;text-align:right}
-th{color:#d6ad45;background:#201b10}
-td{color:#ddd}
-.actions{white-space:nowrap}
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 12px;background:#111;border-bottom:1px solid #c99b35}
+h1{color:#d6ad50;margin:0;font-size:30px}
+header p{color:#aaa;margin:8px 0 0}
+main{max-width:850px;margin:auto;padding:15px}
+.card{background:#141414;border:1px solid #333;border-radius:14px;padding:16px;margin:15px 0}
+h2{color:#d6ad50;margin-top:0}
+button{background:#c99b35;color:#111;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
+button.secondary{background:#333;color:white}
+button.danger{background:#9b2929;color:white}
+input{width:100%;padding:12px;margin:6px 0 12px;background:#090909;border:1px solid #555;border-radius:8px;color:white;font-size:16px}
+label{color:#ccc}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{border:1px solid #444;padding:10px;text-align:center}
+th{background:#252016;color:#e4bd63}
+.table-wrap{overflow-x:auto}
 .hidden{display:none!important}
-footer{text-align:center;color:#555;font-size:12px;padding:25px}
+.muted{color:#aaa;font-size:13px}
+.status{padding:10px;border-radius:8px;background:#202020;margin:10px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:120px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">ABO SALAH 😈</div>
-  <div class="subtitle">نظام إدارة مخزن الأدوية</div>
+<h1>ABO SALAH 😈</h1>
+<p>نظام إدارة مخزن الأدوية</p>
 </header>
 
 <main>
 
-<section id="home">
-  <div class="welcome">
-    <h2>أهلاً بيك</h2>
-    <p>اختار القسم اللي عايز تدخله</p>
-  </div>
+<div class="tabs">
+<button onclick="showSection('returns')">مواعيد رجوع الشركات</button>
+<button onclick="showSection('inventory')">المخزون الخاص</button>
+</div>
 
-  <div class="menu">
-    <button class="menu-card" onclick="openPage('companies')">
-      <h3>🏢 Company Returns</h3>
-      <p>عرض أسماء شركات الأدوية ومواعيد الرجوع.</p>
-    </button>
-
-    <button class="menu-card" onclick="openPage('inventory')">
-      <h3>📦 Private Inventory</h3>
-      <p>المخزن الخاص وإدارة الأصناف والكميات والأسعار.</p>
-    </button>
-
-    <button class="menu-card" onclick="openPage('developer')">
-      <h3>⚙️ Developer Section</h3>
-      <p>إدارة التطبيق والتحكم الكامل.</p>
-    </button>
-  </div>
+<section id="returns" class="card">
+<h2>مواعيد رجوع شركات الأدوية</h2>
+<p class="muted">عرض مواعيد رجوع الشركات.</p>
+<div id="returnsStatus" class="status">جاري تحميل البيانات...</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>الشركة</th><th>تاريخ الرجوع</th></tr></thead>
+<tbody id="returnsTable"></tbody>
+</table>
+</div>
 </section>
 
-<section id="companies" class="page">
-  <button class="back" onclick="goHome()">← الرئيسية</button>
-  <h2>🏢 Company Returns</h2>
-  <div id="companiesStatus" class="status">جاري تحميل الشركات...</div>
-  <div id="companiesData"></div>
-</section>
+<section id="inventory" class="card hidden">
+<h2>Private Inventory 🔒</h2>
 
-<section id="developer" class="page">
-  <button class="back" onclick="goHome()">← الرئيسية</button>
-  <h2>⚙️ Developer Section</h2>
+<div id="loginBox">
+<p>دخول المطور</p>
+<label>البريد الإلكتروني</label>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<label>كلمة المرور</label>
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="login()">تسجيل الدخول</button>
+<div id="loginStatus" class="status"></div>
+</div>
 
-  <div id="loginBox">
-    <div class="notice">🔐 تسجيل دخول المطوّر</div>
+<div id="developerBox" class="hidden">
+<div class="status">تم تسجيل دخول المطور</div>
+<button class="secondary" onclick="logout()">تسجيل الخروج</button>
 
-    <label>البريد الإلكتروني</label>
-    <input id="devEmail" type="email" placeholder="البريد الإلكتروني">
+<h2>إضافة صنف جديد</h2>
+<label>اسم الصنف</label>
+<input id="itemName" placeholder="اسم الصنف">
+<label>الكمية</label>
+<input id="itemQuantity" type="number" min="0" placeholder="الكمية">
+<label>السعر</label>
+<input id="itemPrice" type="number" min="0" step="0.01" placeholder="السعر">
+<label>تاريخ الصنف</label>
+<input id="itemDate" type="date">
+<label>كود الصنف</label>
+<input id="itemCode" placeholder="كود الصنف">
+<button onclick="addItem()">إضافة الصنف</button>
+<div id="inventoryStatus" class="status"></div>
 
-    <label>كلمة المرور</label>
-    <input id="devPassword" type="password" placeholder="كلمة المرور">
-
-    <button class="btn primary" onclick="developerLogin()">تسجيل الدخول</button>
-    <div id="loginStatus" class="status"></div>
-  </div>
-
-  <div id="developerPanel" class="hidden">
-    <div class="notice">✅ تم تسجيل دخول المطوّر بنجاح.</div>
-
-    <h3>إدارة الشركات</h3>
-
-    <label>اسم الشركة</label>
-    <input id="companyName" placeholder="اسم الشركة">
-
-    <label>تاريخ الرجوع</label>
-    <input id="companyDate" type="date">
-
-    <button class="btn primary" onclick="saveCompany()">حفظ الشركة</button>
-    <button class="btn" onclick="cancelCompanyEdit()">إلغاء التعديل</button>
-
-    <div id="companyAdminStatus" class="status"></div>
-    <div id="companyAdminData"></div>
-
-    <hr style="border-color:#403419;margin:25px 0">
-
-    <h3>إدارة المخزون</h3>
-
-    <button class="btn primary" onclick="openPage('inventory')">
-      فتح إدارة المخزون
-    </button>
-
-    <button class="btn danger" onclick="logoutDeveloper()">تسجيل الخروج</button>
-  </div>
-</section>
-
-<section id="inventory" class="page">
-  <button class="back" onclick="goHome()">← الرئيسية</button>
-  <h2>📦 Private Inventory</h2>
-
-  <div id="inventoryLoginNotice" class="notice">
-    🔒 المخزون خاص بحساب المطوّر فقط.
-    <br>يجب تسجيل الدخول من Developer Section أولاً.
-  </div>
-
-  <div id="inventoryPanel" class="hidden">
-    <h3 id="itemFormTitle">إضافة صنف جديد</h3>
-
-    <label>اسم الصنف</label>
-    <input id="itemName" placeholder="اسم الصنف">
-
-    <label>الكمية</label>
-    <input id="itemQuantity" type="number" min="0" placeholder="الكمية">
-
-    <label>السعر</label>
-    <input id="itemPrice" type="number" min="0" step="0.01" placeholder="السعر">
-
-    <label>تاريخ الصنف</label>
-    <input id="itemDate" type="date">
-
-    <label>كود الصنف</label>
-    <input id="itemCode" placeholder="كود الصنف">
-
-    <button class="btn primary" onclick="saveItem()">حفظ الصنف</button>
-    <button class="btn" onclick="cancelItemEdit()">إلغاء التعديل</button>
-
-    <div id="inventoryStatus" class="status"></div>
-    <div id="inventoryData"></div>
-  </div>
+<h2>جدول المخزون</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>م</th><th>اسم الصنف</th><th>الكمية</th>
+<th>السعر</th><th>التاريخ</th><th>الكود</th><th>إجراء</th>
+</tr>
+</thead>
+<tbody id="inventoryTable"></tbody>
+</table>
+</div>
+</div>
 </section>
 
 </main>
 
-<footer>ABO SALAH 😈 — All Rights Reserved</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-
-// بيانات الاتصال
 const SUPABASE_URL = "https://idwxgrrxasnzienqkdcd.supabase.co";
 
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInR5cCI6IkFub24iLCJpYXQiOjE3OTg2MDc2NjgsImV4cCI6MjExNDE4MzY2OH0.fvGwd_4cQtGGnlSfhdMprNwbJXNRFPUDNnYYHOE0cTc";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlkd3hncnJ4YXNuemllbnFrZGNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MDc2NjgsImV4cCI6MjExNDE4MzY2OH0.fvGwd_4cQtGGnlSfhdMprNwbJXNRFPUDNnYYHOE0cTc";
 
-// UID حساب المطوّر
 const DEVELOPER_UID = "3f252775-a937-47ad-903f-3e7d3c53a91f";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let currentUser = null;
-let editingCompanyId = null;
-let editingItemId = null;
-
-// التنقل بين الصفحات
-function openPage(id) {
-  document.getElementById("home").style.display = "none";
-
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.remove("active");
-  });
-
-  document.getElementById(id).classList.add("active");
-
-  window.scrollTo(0,0);
-
-  if(id === "companies") loadCompanies();
-
-  if(id === "inventory") {
-    checkDeveloper();
-    loadInventory();
-  }
-
-  if(id === "developer") checkDeveloper();
+function showSection(section){
+  document.getElementById("returns").classList.toggle("hidden",section!=="returns");
+  document.getElementById("inventory").classList.toggle("hidden",section!=="inventory");
+  if(section==="inventory") checkLogin();
 }
 
-function goHome() {
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.remove("active");
-  });
-
-  document.getElementById("home").style.display = "block";
-  window.scrollTo(0,0);
+function message(id,text){
+  document.getElementById(id).textContent=text;
 }
 
-// التحقق من المطوّر
-async function checkDeveloper() {
-  const {data} = await db.auth.getSession();
-  const user = data.session?.user;
+async function loadReturns(){
+  const status=document.getElementById("returnsStatus");
+  const table=document.getElementById("returnsTable");
 
-  currentUser = user && user.id === DEVELOPER_UID ? user : null;
-
-  document.getElementById("loginBox").classList.toggle("hidden",!!currentUser);
-  document.getElementById("developerPanel").classList.toggle("hidden",!currentUser);
-
-  document.getElementById("inventoryLoginNotice").classList.toggle("hidden",!!currentUser);
-  document.getElementById("inventoryPanel").classList.toggle("hidden",!currentUser);
-}
-
-// تسجيل دخول المطوّر
-async function developerLogin() {
-  const email = document.getElementById("devEmail").value.trim();
-  const password = document.getElementById("devPassword").value;
-
-  const status = document.getElementById("loginStatus");
-
-  if(!email || !password) {
-    status.textContent = "اكتب البريد الإلكتروني وكلمة المرور.";
-    return;
-  }
-
-  status.textContent = "جاري تسجيل الدخول...";
-
-  const {data,error} = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if(error) {
-    status.textContent = "تعذر تسجيل الدخول: " + error.message;
-    return;
-  }
-
-  if(data.user.id !== DEVELOPER_UID) {
-    await db.auth.signOut();
-    status.textContent = "هذا الحساب ليس حساب المطوّر المعتمد.";
-    return;
-  }
-
-  currentUser = data.user;
-  status.textContent = "تم تسجيل الدخول بنجاح.";
-
-  await checkDeveloper();
-  await loadCompanyAdmin();
-}
-
-// تسجيل الخروج
-async function logoutDeveloper() {
-  await db.auth.signOut();
-  currentUser = null;
-  await checkDeveloper();
-  goHome();
-}
-
-// عرض الشركات للجميع
-async function loadCompanies() {
-  const status = document.getElementById("companiesStatus");
-  const container = document.getElementById("companiesData");
-
-  status.textContent = "جاري تحميل الشركات...";
-  container.innerHTML = "";
-
-  const {data,error} = await db
+  const {data,error}=await db
     .from("company_returns")
     .select("id,company_name,return_date")
-    .order("return_date");
+    .order("return_date",{ascending:true});
 
-  if(error) {
-    status.textContent = "حدث خطأ في تحميل الشركات.";
-    console.error(error);
+  if(error){
+    status.textContent="تعذر تحميل الشركات: "+error.message;
     return;
   }
 
-  if(!data || data.length === 0) {
-    status.textContent = "لا توجد شركات مضافة حتى الآن.";
+  table.innerHTML="";
+
+  if(!data || data.length===0){
+    status.textContent="لا توجد شركات مسجلة حتى الآن.";
     return;
   }
 
-  status.textContent = "عدد الشركات: " + data.length;
-
-  const table = document.createElement("table");
-  table.innerHTML = `
-    <thead><tr>
-      <th>الشركة</th>
-      <th>تاريخ الرجوع</th>
-    </tr></thead>`;
-
-  const tbody = document.createElement("tbody");
-
-  data.forEach(company => {
-    const row = document.createElement("tr");
-
-    const name = document.createElement("td");
-    name.textContent = company.company_name || "-";
-
-    const date = document.createElement("td");
-    date.textContent = company.return_date || "-";
-
-    row.append(name,date);
-    tbody.appendChild(row);
+  status.textContent="تم تحميل مواعيد الشركات.";
+  data.forEach(company=>{
+    const tr=document.createElement("tr");
+    const name=document.createElement("td");
+    const date=document.createElement("td");
+    name.textContent=company.company_name ?? "";
+    date.textContent=company.return_date ?? "";
+    tr.append(name,date);
+    table.appendChild(tr);
   });
-
-  table.appendChild(tbody);
-
-  const wrapper = document.createElement("div");
-  wrapper.className = "table-wrap";
-  wrapper.appendChild(table);
-
-  container.appendChild(wrapper);
 }
 
-// إدارة الشركات
-async function loadCompanyAdmin() {
-  if(!currentUser) return;
+async function login(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
 
-  const box = document.getElementById("companyAdminData");
-  const status = document.getElementById("companyAdminStatus");
-
-  status.textContent = "جاري تحميل الشركات...";
-  box.innerHTML = "";
-
-  const {data,error} = await db
-    .from("company_returns")
-    .select("*")
-    .order("return_date");
-
-  if(error) {
-    status.textContent = "تعذر تحميل الشركات.";
+  if(!email || !password){
+    message("loginStatus","اكتب البريد الإلكتروني وكلمة المرور.");
     return;
   }
 
-  if(!data.length) {
-    status.textContent = "لا توجد شركات.";
+  message("loginStatus","جاري تسجيل الدخول...");
+
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    message("loginStatus","فشل تسجيل الدخول: "+error.message);
     return;
   }
 
-  const table = document.createElement("table");
-  table.innerHTML = `
-    <thead><tr>
-      <th>الشركة</th>
-      <th>التاريخ</th>
-      <th>الإدارة</th>
-    </tr></thead>`;
-
-  const tbody = document.createElement("tbody");
-
-  data.forEach(c => {
-    const row = document.createElement("tr");
-
-    const name = document.createElement("td");
-    name.textContent = c.company_name || "-";
-
-    const date = document.createElement("td");
-    date.textContent = c.return_date || "-";
-
-    const actions = document.createElement("td");
-    actions.className = "actions";
-
-    const edit = document.createElement("button");
-    edit.className = "btn";
-    edit.textContent = "تعديل";
-    edit.onclick = () => editCompany(c);
-
-    const del = document.createElement("button");
-    del.className = "btn danger";
-    del.textContent = "حذف";
-    del.onclick = () => deleteCompany(c.id);
-
-    actions.append(edit,del);
-    row.append(name,date,actions);
-    tbody.appendChild(row);
-  });
-
-  table.appendChild(tbody);
-
-  const wrapper = document.createElement("div");
-  wrapper.className = "table-wrap";
-  wrapper.appendChild(table);
-
-  box.appendChild(wrapper);
-  status.textContent = "عدد الشركات: " + data.length;
-}
-
-function editCompany(c) {
-  editingCompanyId = c.id;
-  document.getElementById("companyName").value = c.company_name || "";
-  document.getElementById("companyDate").value = c.return_date || "";
-  document.getElementById("companyName").scrollIntoView({behavior:"smooth"});
-}
-
-function cancelCompanyEdit() {
-  editingCompanyId = null;
-  document.getElementById("companyName").value = "";
-  document.getElementById("companyDate").value = "";
-}
-
-async function saveCompany() {
-  if(!currentUser) return;
-
-  const name = document.getElementById("companyName").value.trim();
-  const date = document.getElementById("companyDate").value;
-  const status = document.getElementById("companyAdminStatus");
-
-  if(!name || !date) {
-    status.textContent = "اكتب اسم الشركة والتاريخ.";
+  if(data.user.id!==DEVELOPER_UID){
+    await db.auth.signOut();
+    message("loginStatus","هذا الحساب ليس حساب المطور المصرح به.");
     return;
   }
 
-  status.textContent = "جاري الحفظ...";
+  await checkLogin();
+}
 
-  let result;
+async function checkLogin(){
+  const {data,error}=await db.auth.getUser();
 
-  if(editingCompanyId) {
-    result = await db.from("company_returns")
-      .update({company_name:name,return_date:date})
-      .eq("id",editingCompanyId);
-  } else {
-    result = await db.from("company_returns")
-      .insert({company_name:name,return_date:date});
-  }
-
-  if(result.error) {
-    status.textContent = "فشل الحفظ: " + result.error.message;
+  if(error || !data.user || data.user.id!==DEVELOPER_UID){
+    document.getElementById("loginBox").classList.remove("hidden");
+    document.getElementById("developerBox").classList.add("hidden");
     return;
   }
 
-  cancelCompanyEdit();
-  status.textContent = "تم الحفظ بنجاح.";
-  await loadCompanyAdmin();
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("developerBox").classList.remove("hidden");
+  loadInventory();
 }
 
-async function deleteCompany(id) {
-  if(!currentUser || !confirm("هل تريد حذف هذه الشركة؟")) return;
+async function logout(){
+  await db.auth.signOut();
+  document.getElementById("developerBox").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+  message("loginStatus","تم تسجيل الخروج.");
+}
 
-  const {error} = await db
-    .from("company_returns")
-    .delete()
-    .eq("id",id);
+async function addItem(){
+  const name=document.getElementById("itemName").value.trim();
+  const quantity=document.getElementById("itemQuantity").value;
+  const price=document.getElementById("itemPrice").value;
+  const date=document.getElementById("itemDate").value;
+  const code=document.getElementById("itemCode").value.trim();
 
-  if(error) {
-    alert("تعذر الحذف: " + error.message);
+  if(!name || quantity==="" || price==="" || !date || !code){
+    message("inventoryStatus","من فضلك املأ جميع البيانات.");
     return;
   }
 
-  await loadCompanyAdmin();
-}
-
-// عرض وإدارة المخزون
-async function loadInventory() {
-  if(!currentUser) return;
-
-  const status = document.getElementById("inventoryStatus");
-  const box = document.getElementById("inventoryData");
-
-  status.textContent = "جاري تحميل المخزون...";
-  box.innerHTML = "";
-
-  const {data,error} = await db
-    .from("inventory")
-    .select('*')
-    .order("Created",{ascending:false});
-
-  if(error) {
-    status.textContent = "تعذر تحميل المخزون: " + error.message;
+  const {data:userData}=await db.auth.getUser();
+  if(!userData.user || userData.user.id!==DEVELOPER_UID){
+    message("inventoryStatus","يجب تسجيل الدخول بحساب المطور.");
     return;
   }
 
-  if(!data.length) {
-    status.textContent = "المخزون فارغ. يمكنك إضافة أول صنف.";
-    return;
-  }
-
-  status.textContent = "عدد الأصناف: " + data.length;
-
-  const table = document.createElement("table");
-  table.innerHTML = `
-    <thead><tr>
-      <th>اسم الصنف</th>
-      <th>الكمية</th>
-      <th>السعر</th>
-      <th>التاريخ</th>
-      <th>الكود</th>
-      <th>الإدارة</th>
-    </tr></thead>`;
-
-  const tbody = document.createElement("tbody");
-
-  data.forEach(item => {
-    const row = document.createElement("tr");
-
-    [
-      item["Name"],
-      item["Quantity"],
-      item["Price"],
-      item["Item date"],
-      item["Item code"]
-    ].forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = value ?? "-";
-      row.appendChild(td);
-    });
-
-    const actions = document.createElement("td");
-    actions.className = "actions";
-
-    const edit = document.createElement("button");
-    edit.className = "btn";
-    edit.textContent = "تعديل";
-    edit.onclick = () => editItem(item);
-
-    const del = document.createElement("button");
-    del.className = "btn danger";
-    del.textContent = "حذف";
-    del.onclick = () => deleteItem(item["Id"]);
-
-    actions.append(edit,del);
-    row.appendChild(actions);
-    tbody.appendChild(row);
-  });
-
-  table.appendChild(tbody);
-
-  const wrapper = document.createElement("div");
-  wrapper.className = "table-wrap";
-  wrapper.appendChild(table);
-
-  box.appendChild(wrapper);
-}
-
-function editItem(item) {
-  editingItemId = item["Id"];
-
-  document.getElementById("itemName").value = item["Name"] || "";
-  document.getElementById("itemQuantity").value = item["Quantity"] ?? "";
-  document.getElementById("itemPrice").value = item["Price"] ?? "";
-  document.getElementById("itemDate").value = item["Item date"] || "";
-  document.getElementById("itemCode").value = item["Item code"] || "";
-
-  document.getElementById("itemFormTitle").textContent = "تعديل الصنف";
-  document.getElementById("itemName").scrollIntoView({behavior:"smooth"});
-}
-
-function cancelItemEdit() {
-  editingItemId = null;
-
-  ["itemName","itemQuantity","itemPrice","itemDate","itemCode"]
-    .forEach(id => document.getElementById(id).value = "");
-
-  document.getElementById("itemFormTitle").textContent = "إضافة صنف جديد";
-}
-
-async function saveItem() {
-  if(!currentUser) return;
-
-  const name = document.getElementById("itemName").value.trim();
-  const quantity = document.getElementById("itemQuantity").value;
-  const price = document.getElementById("itemPrice").value;
-  const date = document.getElementById("itemDate").value;
-  const code = document.getElementById("itemCode").value.trim();
-
-  const status = document.getElementById("inventoryStatus");
-
-  if(!name || quantity === "" || price === "" || !date || !code) {
-    status.textContent = "من فضلك أكمل جميع بيانات الصنف.";
-    return;
-  }
-
-  const record = {
+  const {error}=await db.from("inventory").insert({
     "Name":name,
     "Quantity":Number(quantity),
     "Price":Number(price),
     "Item date":date,
     "Item code":code
-  };
+  });
 
-  status.textContent = "جاري الحفظ...";
-
-  let result;
-
-  if(editingItemId !== null) {
-    result = await db.from("inventory")
-      .update(record)
-      .eq("Id",editingItemId);
-  } else {
-    result = await db.from("inventory")
-      .insert(record);
-  }
-
-  if(result.error) {
-    status.textContent = "فشل الحفظ: " + result.error.message;
+  if(error){
+    message("inventoryStatus","خطأ في الإضافة: "+error.message);
     return;
   }
 
-  cancelItemEdit();
-  status.textContent = "تم حفظ الصنف بنجاح.";
-  await loadInventory();
+  message("inventoryStatus","تمت إضافة الصنف بنجاح.");
+  ["itemName","itemQuantity","itemPrice","itemDate","itemCode"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+
+  loadInventory();
 }
 
-async function deleteItem(id) {
-  if(!currentUser || !confirm("هل تريد حذف هذا الصنف؟")) return;
+async function loadInventory(){
+  const table=document.getElementById("inventoryTable");
+  table.innerHTML="";
 
-  const {error} = await db.from("inventory")
-    .delete()
-    .eq("Id",id);
+  const {data,error}=await db
+    .from("inventory")
+    .select('"Id","Name","Quantity","Price","Item date","Item code"')
+    .order("Created",{ascending:false});
 
-  if(error) {
-    alert("تعذر الحذف: " + error.message);
+  if(error){
+    message("inventoryStatus","خطأ في تحميل المخزون: "+error.message);
     return;
   }
 
-  await loadInventory();
+  if(!data || data.length===0){
+    message("inventoryStatus","المخزون فارغ حاليًا.");
+    return;
+  }
+
+  message("inventoryStatus","عدد الأصناف: "+data.length);
+
+  data.forEach((item,index)=>{
+    const tr=document.createElement("tr");
+
+    const values=[
+      index+1,
+      item.Name,
+      item.Quantity,
+      item.Price,
+      item["Item date"],
+      item["Item code"]
+    ];
+
+    values.forEach(value=>{
+      const td=document.createElement("td");
+      td.textContent=value ?? "";
+      tr.appendChild(td);
+    });
+
+    const action=document.createElement("td");
+    const del=document.createElement("button");
+    del.textContent="حذف";
+    del.className="danger";
+    del.onclick=()=>deleteItem(item.Id);
+    action.appendChild(del);
+    tr.appendChild(action);
+
+    table.appendChild(tr);
+  });
 }
 
-// استعادة جلسة المطوّر
-db.auth.onAuthStateChange((event,session) => {
-  currentUser = session?.user?.id === DEVELOPER_UID
-    ? session.user
-    : null;
+async function deleteItem(id){
+  if(!confirm("هل أنت متأكد من حذف هذا الصنف؟")) return;
 
-  checkDeveloper();
+  const {data:userData}=await db.auth.getUser();
+  if(!userData.user || userData.user.id!==DEVELOPER_UID){
+    message("inventoryStatus","غير مسموح بالحذف.");
+    return;
+  }
+
+  const {error}=await db.from("inventory").delete().eq("Id",id);
+
+  if(error){
+    message("inventoryStatus","تعذر الحذف: "+error.message);
+    return;
+  }
+
+  message("inventoryStatus","تم حذف الصنف.");
+  loadInventory();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  const user=session?.user;
+  if(!user || user.id!==DEVELOPER_UID){
+    document.getElementById("developerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+  }else{
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("developerBox").classList.remove("hidden");
+    loadInventory();
+  }
 });
 
-checkDeveloper();
-
+loadReturns();
+checkLogin();
 </script>
 </body>
 </html>
