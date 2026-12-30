@@ -147,6 +147,42 @@
       font-size: 14px;
     }
 
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid #403419;
+      padding: 12px 9px;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .data-table th {
+      color: #d6ad45;
+      background: #201b10;
+    }
+
+    .data-table td {
+      color: #ddd;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .status {
+      color: #d6ad45;
+      text-align: center;
+      padding: 18px 5px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
     footer {
       text-align: center;
       color: #555;
@@ -193,37 +229,48 @@
 
     <section id="companies" class="page">
       <button class="back" onclick="goHome()">← الرئيسية</button>
+
       <h2>🏢 Company Returns</h2>
 
-      <div class="empty">
-        لا توجد مواعيد شركات مضافة حتى الآن.
-        <br>
-        ستظهر هنا أسماء الشركات ومواعيد الرجوع بعد ربط قاعدة البيانات.
+      <div id="companiesStatus" class="status">
+        جاري تحميل بيانات الشركات...
       </div>
+
+      <div id="companiesData"></div>
     </section>
 
     <section id="inventory" class="page">
       <button class="back" onclick="goHome()">← الرئيسية</button>
+
       <h2>📦 Private Inventory</h2>
 
       <div class="notice">
         🔒 هذا القسم خاص ومحمي.
-        <br>
-        سيتم تفعيل تسجيل الدخول الآمن وربط بيانات المخزن بقاعدة بيانات خاصة.
-        <br>
-        بيانات الأصناف لن تُعرض في النسخة العامة.
+
+        <br><br>
+
+        بيانات المخزن والأصناف غير متاحة للعامة.
+
+        <br><br>
+
+        سيتم تفعيل تسجيل الدخول الآمن وصلاحيات الوصول قبل عرض البيانات.
       </div>
     </section>
 
     <section id="developer" class="page">
       <button class="back" onclick="goHome()">← الرئيسية</button>
+
       <h2>⚙️ Developer Section</h2>
 
       <div class="notice">
         🔐 لوحة المطور.
-        <br>
-        سيتم تفعيل دخول المطور المستقل والآمن.
-        <br>
+
+        <br><br>
+
+        سيتم تفعيل تسجيل الدخول المستقل والآمن.
+
+        <br><br>
+
         من هنا ستتم إدارة الشركات ومواعيد الرجوع والأصناف والإعدادات.
       </div>
     </section>
@@ -234,8 +281,28 @@
     ABO SALAH 😈 — All Rights Reserved
   </footer>
 
+  <!-- Supabase Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
+
+    // Supabase Connection
+
+    const SUPABASE_URL =
+      "https://idwxgrrxasnzienqkdcd.supabase.co";
+
+    const SUPABASE_KEY =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlkd3hncnJ4YXNuemllbnFrZGNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MDc2NjgsImV4cCI6MjExNDE4MzY2OH0.fvGwd_4cQtGGnlSfhdMprNwbJXNRFPUDNnYYHOE0cTc";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    // Page Navigation
+
     function openPage(pageId) {
+
       document.getElementById("home").style.display = "none";
 
       document.querySelectorAll(".page").forEach(function(page) {
@@ -243,17 +310,119 @@
       });
 
       document.getElementById(pageId).classList.add("active");
+
       window.scrollTo(0, 0);
+
+      if (pageId === "companies") {
+        loadCompanies();
+      }
     }
 
     function goHome() {
+
       document.querySelectorAll(".page").forEach(function(page) {
         page.classList.remove("active");
       });
 
       document.getElementById("home").style.display = "block";
+
       window.scrollTo(0, 0);
     }
+
+    // Load Company Returns From Supabase
+
+    async function loadCompanies() {
+
+      const status = document.getElementById("companiesStatus");
+      const container = document.getElementById("companiesData");
+
+      status.textContent = "جاري تحميل بيانات الشركات...";
+      container.innerHTML = "";
+
+      try {
+
+        const { data, error } = await db
+          .from("company_returns")
+          .select("*");
+
+        if (error) {
+          throw error;
+        }
+
+        if (!data || data.length === 0) {
+
+          status.textContent =
+            "لا توجد شركات مضافة حتى الآن.";
+
+          return;
+        }
+
+        status.textContent =
+          "عدد السجلات: " + data.length;
+
+        const table = document.createElement("table");
+        table.className = "data-table";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-wrap";
+
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+
+        const columns = Object.keys(data[0]);
+
+        columns.forEach(function(column) {
+
+          const th = document.createElement("th");
+          th.textContent = column;
+
+          headerRow.appendChild(th);
+
+        });
+
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+
+        data.forEach(function(record) {
+
+          const row = document.createElement("tr");
+
+          columns.forEach(function(column) {
+
+            const td = document.createElement("td");
+
+            const value = record[column];
+
+            td.textContent =
+              value === null || value === undefined
+                ? "-"
+                : String(value);
+
+            row.appendChild(td);
+
+          });
+
+          tbody.appendChild(row);
+
+        });
+
+        table.appendChild(tbody);
+
+        wrapper.appendChild(table);
+        container.appendChild(wrapper);
+
+      } catch (error) {
+
+        console.error("Supabase Error:", error);
+
+        status.textContent =
+          "حدث خطأ أثناء تحميل الشركات. تأكد من اسم الجدول وسياسات RLS وإعدادات الاتصال.";
+
+      }
+    }
+
   </script>
 
 </body>
